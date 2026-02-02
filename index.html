@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetih Yargılaması | Emir Pamukcu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=MedievalSharp&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #e8d5b5;
+            --ink: #2b1d0e;
+            --gold: #c5a059;
+            --blood: #8a0707;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: var(--ink);
+            font-family: 'MedievalSharp', cursive;
+            overflow: hidden;
+        }
+
+        /* Arka Plan Video */
+        #video-viewport {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Arayüz Katmanları */
+        .overlay-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--overlay);
+            transition: opacity 0.5s ease;
+        }
+
+        .scroll-card {
+            background: var(--parchment);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            border: 8px double #3d2b1f;
+            padding: 30px;
+            max-width: 700px;
+            width: 85%;
+            box-shadow: 0 0 40px #000;
+            text-align: center;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--blood);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-content {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 25px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        /* Şıklar Buton Grubu */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .option-btn {
+            background: rgba(43, 29, 14, 0.1);
+            border: 2px solid var(--ink);
+            padding: 14px 20px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--ink);
+            position: relative;
+            outline: none;
+        }
+
+        .option-btn:hover {
+            background: var(--blood);
+            color: #fff;
+            border-color: var(--blood);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .action-btn {
+            background: var(--blood);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .action-btn:hover {
+            background: #a30808;
+            transform: scale(1.05);
+        }
+
+        /* Kaydırma Çubuğu Stili */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--ink); }
+    </style>
+</head>
+<body>
+
+<div id="video-viewport">
+    <video id="game-video" playsinline>
+        <source id="video-source" src="" type="video/mp4">
+    </video>
+</div>
+
+<div id="intro-screen" class="overlay-layer">
+    <div class="scroll-card">
+        <h1>Fetih Yargılaması</h1>
+        <div class="scroll-content">
+            <p>Fetih sabahı, gün daha ağarmadan Haliç tarafında bulunuyordum. Birliğimiz surlara en yakın yerde değildi; bize düşen iş, hücumdan sonra arkada kalacakları gözetmekti. O hengâmede adım yüksek sesle anılmadı, kimse beni çağırmadı. Ben de verilen emre sadık kalıp bulunduğum yeri terk etmedim.</p>
+            <p>Gün ilerledikçe ortalık karıştı. Surların düştüğü haberi geldiğinde herkes bir tarafa savruldu. O sırada önümde yaralanmış bir nefer gördüm. Onu orada bırakamazdım. Yükümü hafifletip onu güvenli bir yere taşımaya koyuldum. Yanımda taşıdığım çuvalda bez ve yiyecek vardı; o gün için hazırlanmıştı.</p>
+            <p>Adım, <strong>Haliç koluna bağlı üçüncü bölüğün defterine</strong> yazılmıştı. Kumandanım bunu daha sefer başlamadan söylemişti. Fetih günü aldığım son emir de buydu: bulunduğum yeri terk etmeyecek, gerekmedikçe öne çıkmayacaktım.</p>
+        </div>
+        <button class="action-btn" onclick="startGame()">HUZURA ÇIK</button>
+    </div>
+</div>
+
+<div id="quiz-screen" class="overlay-layer" style="display: none;">
+    <div class="scroll-card">
+        <h2 id="q-header">Yargıç Soruyor...</h2>
+        <div id="options-container" class="options-list"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            vid: "video1.mp4",
+            opts: [
+                { t: "Ederim, Allah şahidimdir.", s: 2 },
+                { t: "Ederim.", s: 2 },
+                { t: "Ederim, lakin korkum vardır.", s: 1 }
+            ]
+        },
+        {
+            vid: "video2.mp4",
+            opts: [
+                { t: "Haliç tarafında, yaralılarla meşguldüm.", s: 2 },
+                { t: "Kargaşada birliğimden koptum.", s: 1 },
+                { t: "Surlar önünde çarpışıyordum.", s: 0 },
+                { t: "Emir beklemek için geri hatta çekildim.", s: 1 }
+            ]
+        },
+        {
+            vid: "video3.mp4",
+            opts: [
+                { t: "Yaralı taşıyıp yol açmaktı.", s: 2 },
+                { t: "Geri hattı kollamaktı.", s: 1 },
+                { t: "Ganimete karışanları engellemekti.", s: 1 },
+                { t: "Bana açık bir vazife verilmedi.", s: 0 }
+            ]
+        },
+        {
+            vid: "video4.mp4",
+            opts: [
+                { t: "Bir yaralıyı güvenli bir yere aldım.", s: 2 },
+                { t: "Etrafı gözleyip düzen aradım.", s: 1 },
+                { t: "Bir yere sığınıp bekledim.", s: 1 },
+                { t: "Kimseye görünmemeye çalıştım.", s: 0 }
+            ]
+        },
+        {
+            vid: "video5.mp4",
+            opts: [
+                { t: "Haliç kolu üçüncü bölük defterinde.", s: 2 },
+                { t: "Yeniçeri defterinde.", s: 0 },
+                { t: "Akıncı yazımında.", s: 0 },
+                { t: "Herhangi bir deftere geçirilmedim.", s: 0 }
+            ]
+        },
+        {
+            vid: "video6.mp4",
+            opts: [
+                { t: "Bulunduğum yeri terk etmemem söylendi.", s: 2 },
+                { t: "Şehre ilk girenlerden olmam emredildi.", s: 0 },
+                { t: "Emirler karıştı, net duymadım.", s: 1 },
+                { t: "O an emir alacak halde değildim.", s: 0 }
+            ]
+        },
+        {
+            vid: "video7.mp4",
+            opts: [
+                { t: "Yaralılar için yiyecek ve bez.", s: 2 },
+                { t: "Kendi eşyalarım.", s: 1 },
+                { t: "Şehirden aldıklarım.", s: 0 },
+                { t: "Boştu, taşıyacak başka şey yoktu.", s: 1 }
+            ]
+        },
+        {
+            vid: "video8.mp4",
+            opts: [
+                { t: "Benimle birlikte olan yaralı nefer.", s: 2 },
+                { t: "Beni o gün gören bir çavuş.", s: 1 },
+                { t: "Sözlerimin baştan beri tutarlı oluşu.", s: 1 },
+                { t: "Bunu doğrulayacak kimsem yok.", s: 0 }
+            ]
+        }
+    ];
+
+    let currentQ = 0;
+    let totalScore = 0;
+    const vPlayer = document.getElementById('game-video');
+    const vSource = document.getElementById('video-source');
+    const quizScreen = document.getElementById('quiz-screen');
+
+    function startGame() {
+        document.getElementById('intro-screen').style.display = 'none';
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        quizScreen.style.display = 'none';
+        vSource.src = questions[currentQ].vid;
+        vPlayer.load();
+        vPlayer.play();
+
+        vPlayer.ontimeupdate = function() {
+            // Tam 6. saniyede durdur ve şıkları getir
+            if (vPlayer.currentTime >= 6) {
+                vPlayer.pause();
+                showOptions();
+                vPlayer.ontimeupdate = null;
+            }
+        };
+    }
+
+    function showOptions() {
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        quizScreen.style.display = 'flex';
+        
+        questions[currentQ].opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt.t;
+            btn.onclick = () => {
+                totalScore += opt.s;
+                currentQ++;
+                if (currentQ < questions.length) {
+                    loadQuestion();
+                } else {
+                    showFinalResult();
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function showFinalResult() {
+        quizScreen.style.display = 'flex';
+        const container = document.getElementById('options-container');
+        const header = document.getElementById('q-header');
+        
+        let finalMsg = totalScore >= 12 
+            ? "ADALET YERİNİ BULDU: Doğruluğun seni kurtardı, sen gerçek bir nefersin!" 
+            : "HÜKÜM VERİLDİ: Yalanların ve tutarsızlığın sonun oldu. İdam!";
+            
+        header.innerText = "YARGI SONUCU";
+        container.innerHTML = `<p style='font-size:1.3rem; margin-bottom:20px;'>${finalMsg}</p>
+        <button class='action-btn' onclick='location.reload()'>YENİDEN DENE</button>`;
+    }
+</script>
+
+</body>
+</html>
